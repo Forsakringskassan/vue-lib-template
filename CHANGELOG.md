@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.11.24](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.11.23...v1.11.24) (2026-11-29)
+
+### Bug Fixes
+
+* **deps:** update dependency vitest to v5.1.2 ([defa880](https://github.com/Forsakringskassan/vue-lib-template/commit/defa8807d7ae965a4eb35d48d1a1c325a7f284dc))
+
 ## [1.11.23](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.11.22...v1.11.23) (2026-11-28)
 
 ### Bug Fixes
