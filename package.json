@@ -1,6 +1,6 @@
 {
   "name": "@forsakringskassan/vue-lib-template",
-  "version": "1.11.26",
+  "version": "1.11.27",
   "description": "Vue library template based on Cloneman",
   "keywords": [
     "template",
