@@ -59,7 +59,7 @@ export async function build({ buildTemplate }: BuildContext): Promise<void> {
             {
                 filename: "src/theme.scss",
                 include: {
-                    above: "--- This notice must be kept ---",
+                    above: "--- Add local changes below ---",
                 },
             },
         ],

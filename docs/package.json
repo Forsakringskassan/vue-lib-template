@@ -10,6 +10,7 @@
     "start": "http-server public"
   },
   "devDependencies": {
+    "@fkui/font-default": "6.66.0",
     "@fkui/icon-lib-default": "6.66.0",
     "@fkui/vue": "6.66.0",
     "@forsakringskassan/apimock-express": "4.4.0",
