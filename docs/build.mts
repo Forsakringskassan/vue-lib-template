@@ -1,6 +1,7 @@
 /* This file is managed by @forsakringskassan/vue-lib-template. Changes will be overwritten! */
 
 import path from "node:path";
+import { fontDir } from "@fkui/font-default/metadata";
 import {
     type Processor,
     Generator,
@@ -76,6 +77,8 @@ docs.compileStyle("lib", styleUrl, {
 docs.compileScript("#apimock", "./src/bundle-mocks.ts", {
     appendTo: "none",
 });
+
+docs.copyResource("fonts", fontDir);
 
 const mswUrl = new URL(import.meta.resolve("msw/mockServiceWorker.js"));
 docs.compileWorker("#mock-service-worker", mswUrl, {
