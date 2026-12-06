@@ -101,8 +101,8 @@
     ]
   },
   "devDependencies": {
-    "@babel/core": "7.29.16",
-    "@babel/preset-env": "7.29.14",
+    "@babel/core": "7.29.17",
+    "@babel/preset-env": "7.29.17",
     "@fkui/design": "6.66.1",
     "@fkui/font-default": "6.66.0",
     "@fkui/icon-lib-default": "6.66.1",
