@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.11.45](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.11.44...v1.11.45) (2026-12-07)
+
+### Bug Fixes
+
+* unmanage guide ([584049d](https://github.com/Forsakringskassan/vue-lib-template/commit/584049d18f0985e723ef4ed66c1a64fd199f3fd4))
+
 ## [1.11.44](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.11.43...v1.11.44) (2026-12-07)
 
 ### Bug Fixes
