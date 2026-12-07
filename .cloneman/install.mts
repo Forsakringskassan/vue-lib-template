@@ -1,5 +1,51 @@
 import { type InstallContext } from "cloneman";
 
+/**
+ * GitHub workflows managed by the template. Both these and the `Jenkinsfile`
+ * are installed, the application ignores the ones it does not use.
+ */
+const githubWorkflows = [
+    ".github/workflows/build.yml",
+    ".github/workflows/docs.yml",
+    ".github/workflows/lint.yml",
+    ".github/workflows/release.yml",
+];
+
+/**
+ * The default renovate preset is only available internally, repositories on
+ * GitHub use the public preset instead. The managed workflows are kept
+ * up-to-date by the template so renovate should not touch them.
+ */
+async function configureRenovate(context: InstallContext): Promise<void> {
+    const repoUrl = context.getParameter("code-repo-url");
+    if (!repoUrl.startsWith("https://github.com/")) {
+        return;
+    }
+    await context.updateJsonFile("renovate.json", {
+        extends: ["local>forsakringskassan/renovate-config"],
+        packageRules: [
+            {
+                description:
+                    "use feat as commit type for major dependency updates",
+                matchUpdateTypes: ["major"],
+                semanticCommitType: "feat",
+            },
+            {
+                description:
+                    "use fix as commit type for other dependency updates",
+                matchUpdateTypes: ["minor", "patch"],
+                semanticCommitType: "fix",
+            },
+            {
+                description: "workflows are managed by vue-lib-template",
+                matchManagers: ["github-actions"],
+                matchFileNames: githubWorkflows,
+                enabled: false,
+            },
+        ],
+    });
+}
+
 async function updatePackagejson(context: InstallContext): Promise<void> {
     const { getParameter, updateJsonFile } = context;
 
@@ -63,4 +109,5 @@ export async function install(context: InstallContext): Promise<void> {
     await updatePackagejson(context);
     await updatePackageName(context);
     await enableDeployDocs(context);
+    await configureRenovate(context);
 }

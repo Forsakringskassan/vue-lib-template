@@ -56,6 +56,7 @@
     "postbuild": "npm run -w docs build",
     "build:api": "fk-api-extractor api-extractor.*.json",
     "build:cloneman": "tsc -p .cloneman/tsconfig.json && cloneman build -o temp/cloneman",
+    "build:docs": "node -e \"fs.cpSync('docs/public', 'public', { recursive: true })\"",
     "build:dts": "vue-tsc -b",
     "build:lib": "fk-build-vue-lib --clean --mocks --selectors",
     "clean": "rimraf -g dist temp",

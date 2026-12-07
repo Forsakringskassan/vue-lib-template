@@ -6,6 +6,10 @@ export async function build({ buildTemplate }: BuildContext): Promise<void> {
         managedFiles: [
             ".agents/**",
             ".editorconfig",
+            ".github/workflows/build.yml",
+            ".github/workflows/docs.yml",
+            ".github/workflows/lint.yml",
+            ".github/workflows/release.yml",
             ".htmlvalidate.json",
             ".vscode/**",
             "api-extractor.lib.json",
@@ -62,7 +66,6 @@ export async function build({ buildTemplate }: BuildContext): Promise<void> {
         ignoredFiles: [
             /* files used only by template, not for user repository */
             ".agents/skills/code-review/**",
-            ".github/**",
             "AGENTS.md",
 
             ".npmrc", // does not work internally yet

@@ -1,0 +1,18 @@
+# This file is managed by @forsakringskassan/vue-lib-template. Changes will be overwritten!
+
+name: Docs
+
+on:
+    push:
+        tags:
+            - "v*"
+
+permissions:
+    contents: write
+
+jobs:
+    docs:
+        name: Docs
+        # deploys documentation to GitHub Pages (gh-pages branch) using the
+        # "build:docs" script in package.json
+        uses: Forsakringskassan/.github/.github/workflows/npm-ghpages-docs.yaml@1c8b290ebd7bd260f75ccca9841cf9372221e231 # main
