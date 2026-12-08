@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.11.50](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.11.49...v1.11.50) (2026-12-08)
+
+### Bug Fixes
+
+* **deps:** update dependency vite to v8.4.1 ([408fed2](https://github.com/Forsakringskassan/vue-lib-template/commit/408fed2d311e7dfb9869b17ad4548948dffccde4))
+
 ## [1.11.49](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.11.48...v1.11.49) (2026-12-08)
 
 ### Bug Fixes
