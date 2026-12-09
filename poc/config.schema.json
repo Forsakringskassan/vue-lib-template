@@ -1,0 +1,195 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "toolchain-overview configuration",
+    "description": "Where generate.mjs searches, and how the report presents what it finds.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["hosts", "templates", "scopes", "areas", "boxes", "extras", "packages"],
+    "properties": {
+        "$schema": {
+            "type": "string"
+        },
+        "title": {
+            "description": "Heading of the report. Default: \"Verktygskedja\".",
+            "type": "string"
+        },
+        "hosts": {
+            "description": "Where repositories live, by an id of your choice. Templates refer to a host by this id, and --only accepts it.",
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": { "$ref": "#/definitions/host" }
+        },
+        "templates": {
+            "description": "Where the search starts. What all templates bring is merged into one report.",
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/definitions/template" }
+        },
+        "scopes": {
+            "description": "Package name prefixes of the packages to track. Packages published from the GitHub owners' repos and those in a template's \"addPackages\" are tracked as well, scope or not. Names in the first scope are shown without it in the diagram.",
+            "type": "array",
+            "items": {
+                "type": "string",
+                "pattern": "^@[^/]+/$",
+                "examples": ["@example/"]
+            }
+        },
+        "ignorePackages": {
+            "description": "For all templates: packages to ignore completely, even when found or in a template's \"addPackages\": not counted, not searched and not reported as stale. \"@other-scope\" or \"@other-scope/\" ignores a whole scope, anything else is one exact package name.",
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+                "type": "string",
+                "minLength": 1,
+                "examples": ["@other-scope", "@example/some-package"]
+            }
+        },
+        "areas": {
+            "description": "The columns of the diagram and the sections of the package tables, in order.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id", "title"],
+                "properties": {
+                    "id": {
+                        "description": "Used by packages and extras to name their area. Letters, digits, - and _, starting with a letter.",
+                        "type": "string",
+                        "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+                    },
+                    "title": {
+                        "description": "Shown in the diagram and as a heading.",
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "boxes": {
+            "description": "Diagram boxes that group several packages: the box name and what it helps with. A package joins one with \"box\".",
+            "type": "object",
+            "additionalProperties": { "type": "string" }
+        },
+        "extras": {
+            "description": "Boxes shown in the diagram that are never counted, such as the template itself or tools from outside the organisation.",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["area", "name", "helps"],
+                "properties": {
+                    "area": { "description": "The id of an area.", "type": "string" },
+                    "name": { "description": "Shown in bold. End it with \" ○\" when it is not a tracked package.", "type": "string" },
+                    "helps": { "description": "What it helps with, shown under the name.", "type": "string" }
+                }
+            }
+        },
+        "packages": {
+            "description": "What each package helps with and where it belongs. A package found but missing here is listed as unclassified in the report.",
+            "type": "object",
+            "propertyNames": {
+                "pattern": "^(@[a-z0-9][a-z0-9._~-]*/)?[a-z0-9][a-z0-9._~-]*$"
+            },
+            "additionalProperties": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["area", "helps"],
+                "properties": {
+                    "area": { "description": "The id of an area.", "type": "string" },
+                    "helps": { "description": "What the package helps with, shown in the table.", "type": "string" },
+                    "box": {
+                        "description": "A name in \"boxes\" to group the package in the diagram, or false to leave it out of the diagram. It stays in the table either way.",
+                        "type": ["string", "boolean"],
+                        "not": { "const": true }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "envName": {
+            "description": "The name of the environment variable that holds the token, not the token itself.",
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "scheme": {
+            "description": "Sent before the token in the Authorization header. Default: the scheme the host type expects, usually Bearer.",
+            "type": "string",
+            "examples": ["Bearer", "Basic", "token"]
+        },
+        "host": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type"],
+            "properties": {
+                "type": {
+                    "description": "github is github.com only. Any other type needs url.",
+                    "enum": ["github", "bitbucket-server", "gitea"]
+                },
+                "url": {
+                    "description": "The web address, including any context path such as https://git.example.se/git. Not used for github.",
+                    "type": "string",
+                    "format": "uri",
+                    "pattern": "^https?://"
+                },
+                "token": {
+                    "$ref": "#/definitions/envName",
+                    "description": "The name of the environment variable that holds the token, not the token itself. Default: TOOLCHAIN_OVERVIEW_ followed by the host id in capitals and _TOKEN, such as TOOLCHAIN_OVERVIEW_GITHUB_TOKEN."
+                },
+                "scheme": { "$ref": "#/definitions/scheme" },
+                "owners": {
+                    "description": "github only: further organisations whose published packages are tracked. A template's owner is always included. The repos of other hosts are not listed.",
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": { "type": "string" }
+                },
+                "aliases": {
+                    "description": "More host names that repository URLs may use, such as an SSH host that differs from the web host.",
+                    "type": "array",
+                    "items": { "type": "string" }
+                }
+            },
+            "if": { "not": { "properties": { "type": { "const": "github" } } } },
+            "then": { "required": ["url"], "not": { "required": ["owners"] } }
+        },
+        "template": {
+            "description": "The template's repository URL, as in the browser or for cloning, on a host in \"hosts\". Use an object for more settings.",
+            "examples": ["https://github.com/example-org/app-template", "https://git.example.se/frontend/app-template"],
+            "oneOf": [{ "type": "string" }, { "$ref": "#/definitions/templateSettings" }]
+        },
+        "templateSettings": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["url"],
+            "properties": {
+                "url": {
+                    "description": "The template's repository URL, as in the browser or for cloning, on a host in \"hosts\".",
+                    "type": "string"
+                },
+                "label": {
+                    "description": "The template's name in the report, in results/ and for --only. Must be unique. Default: repo.",
+                    "type": "string"
+                },
+                "path": {
+                    "description": "The folder of the template's package.json and package-lock.json when not at the root, ending with /.",
+                    "type": "string",
+                    "pattern": "^[^/].*/$",
+                    "examples": ["packages/template/"]
+                },
+                "lockfile": {
+                    "description": "The lockfile's path in the repo, when it is not package-lock.json next to package.json. Only npm lockfiles are read.",
+                    "type": "string"
+                },
+                "addPackages": {
+                    "description": "For this template: packages it brings that the search cannot find, added by hand. They must be in the template's registry, and are followed like found packages: their repos are scanned and their builds read.",
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string",
+                        "pattern": "^(@[a-z0-9][a-z0-9._~-]*/)?[a-z0-9][a-z0-9._~-]*$"
+                    }
+                }
+            }
+        }
+    }
+}

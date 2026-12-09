@@ -1,0 +1,257 @@
+{
+    "$schema": "./config.schema.json",
+    "title": "Generell verktygskedja",
+    "hosts": {
+        "github": {
+            "type": "github",
+            "owners": [
+                "Forsakringskassan"
+            ]
+        }
+    },
+    "templates": [
+        {
+            "url": "https://github.com/Forsakringskassan/vue-lib-template",
+            "addPackages": [
+                "@forsakringskassan/semantic-release-cloneman-plugin",
+                "@forsakringskassan/semantic-release-common"
+            ]
+        }
+    ],
+    "scopes": [
+        "@forsakringskassan/",
+        "@fkui-community/"
+    ],
+    "ignorePackages": [
+        "@fkui"
+    ],
+    "areas": [
+        {
+            "id": "create",
+            "title": "Skapa och uppdatera"
+        },
+        {
+            "id": "develop",
+            "title": "Utveckla och bygga"
+        },
+        {
+            "id": "quality",
+            "title": "Kvalitetskontroller"
+        },
+        {
+            "id": "test",
+            "title": "Testa"
+        },
+        {
+            "id": "document",
+            "title": "Dokumentera"
+        },
+        {
+            "id": "release",
+            "title": "Releasa"
+        },
+        {
+            "id": "current",
+            "title": "Hålla uppdaterat"
+        }
+    ],
+    "boxes": {
+        "FKUI": "gemensamma komponenter och design",
+        "eslint-config-*": "hittar problem i koden",
+        "vitest-config-*": "färdigkonfigurerade enhetstester",
+        "semantic-release-*": "automatisk version, ändringslogg och publicering"
+    },
+    "extras": [
+        {
+            "area": "create",
+            "name": "vue-lib-template",
+            "helps": "ett fungerande bibliotek från dag ett"
+        },
+        {
+            "area": "quality",
+            "name": "html-validate ○",
+            "helps": "hittar ogiltig markup"
+        },
+        {
+            "area": "document",
+            "name": "API Extractor ○",
+            "helps": "visar ändringar i det publika API:et"
+        },
+        {
+            "area": "release",
+            "name": "release-scripts ○",
+            "helps": "förbereder paketet för publicering"
+        },
+        {
+            "area": "current",
+            "name": "renovate-config",
+            "helps": "beroendeuppdateringar kommer som PR:er"
+        }
+    ],
+    "packages": {
+        "cloneman": {
+            "area": "create",
+            "helps": "skapar och uppdaterar projekt"
+        },
+        "@forsakringskassan/get-application-slug": {
+            "area": "create",
+            "helps": "gör om ett paketnamn till en säker identifierare",
+            "box": false
+        },
+        "@forsakringskassan/vite-lib-config": {
+            "area": "develop",
+            "helps": "bygger bibliotek utan egen konfiguration"
+        },
+        "@forsakringskassan/apimock-express": {
+            "area": "develop",
+            "helps": "utveckla utan riktig backend"
+        },
+        "@fkui/vue": {
+            "area": "develop",
+            "helps": "gemensamma Vue-komponenter",
+            "box": "FKUI"
+        },
+        "@fkui/design": {
+            "area": "develop",
+            "helps": "gemensam styling",
+            "box": "FKUI"
+        },
+        "@fkui/logic": {
+            "area": "develop",
+            "helps": "gemensam UI-logik",
+            "box": "FKUI"
+        },
+        "@fkui/date": {
+            "area": "develop",
+            "helps": "datumhantering",
+            "box": "FKUI"
+        },
+        "@fkui/font-default": {
+            "area": "develop",
+            "helps": "standardtypsnitt",
+            "box": "FKUI"
+        },
+        "@fkui/icon-lib-default": {
+            "area": "develop",
+            "helps": "standardikoner",
+            "box": "FKUI"
+        },
+        "@fkui/theme-default": {
+            "area": "develop",
+            "helps": "standardtema",
+            "box": "FKUI"
+        },
+        "@fkui/tsconfig": {
+            "area": "develop",
+            "helps": "gemensamma TypeScript-inställningar",
+            "box": "FKUI"
+        },
+        "@forsakringskassan/eslint-config": {
+            "area": "quality",
+            "helps": "grundläggande lintregler",
+            "box": "eslint-config-*"
+        },
+        "@forsakringskassan/eslint-config-cli": {
+            "area": "quality",
+            "helps": "lintregler för kommandoradsskript",
+            "box": "eslint-config-*"
+        },
+        "@forsakringskassan/eslint-config-cypress": {
+            "area": "quality",
+            "helps": "lintregler för Cypress-tester",
+            "box": "eslint-config-*"
+        },
+        "@forsakringskassan/eslint-config-jest": {
+            "area": "quality",
+            "helps": "lintregler för Jest-tester",
+            "box": "eslint-config-*"
+        },
+        "@forsakringskassan/eslint-config-typescript": {
+            "area": "quality",
+            "helps": "lintregler för TypeScript",
+            "box": "eslint-config-*"
+        },
+        "@forsakringskassan/eslint-config-typescript-typeinfo": {
+            "area": "quality",
+            "helps": "lintregler för TypeScript med typinformation",
+            "box": "eslint-config-*"
+        },
+        "@forsakringskassan/eslint-config-vitest": {
+            "area": "quality",
+            "helps": "lintregler för Vitest-tester",
+            "box": "eslint-config-*"
+        },
+        "@forsakringskassan/eslint-config-vue": {
+            "area": "quality",
+            "helps": "lintregler för Vue",
+            "box": "eslint-config-*"
+        },
+        "@forsakringskassan/prettier-config": {
+            "area": "quality",
+            "helps": "sätter stopp för formateringsdebatter"
+        },
+        "@forsakringskassan/stylelint-config": {
+            "area": "quality",
+            "helps": "enhetlig stylingkod"
+        },
+        "@forsakringskassan/vitest-config": {
+            "area": "test",
+            "helps": "grundkonfiguration för enhetstester",
+            "box": "vitest-config-*"
+        },
+        "@forsakringskassan/vitest-config-jsdom": {
+            "area": "test",
+            "helps": "enhetstester med simulerad webbläsare",
+            "box": "vitest-config-*"
+        },
+        "@fkui/test-utils": {
+            "area": "test",
+            "helps": "testhjälpmedel för FKUI",
+            "box": false
+        },
+        "@forsakringskassan/cypress-config": {
+            "area": "test",
+            "helps": "testar komponenter i en webbläsare"
+        },
+        "@forsakringskassan/cypress-visual-regression": {
+            "area": "test",
+            "helps": "upptäcker oavsiktliga visuella ändringar"
+        },
+        "@forsakringskassan/cypress-axe": {
+            "area": "test",
+            "helps": "automatiska tillgänglighetskontroller"
+        },
+        "@forsakringskassan/docs-generator": {
+            "area": "document",
+            "helps": "bygger dokumentationssajten"
+        },
+        "@forsakringskassan/docs-live-example": {
+            "area": "document",
+            "helps": "körbara exempel i dokumentationen"
+        },
+        "@forsakringskassan/sass-module-importer": {
+            "area": "document",
+            "helps": "importerar Sass-filer från paket",
+            "box": false
+        },
+        "@forsakringskassan/commitlint-config": {
+            "area": "release",
+            "helps": "commitmeddelanden som en release kan läsa"
+        },
+        "@forsakringskassan/semantic-release-cloneman-config": {
+            "area": "release",
+            "helps": "automatisk version, ändringslogg och publicering",
+            "box": "semantic-release-*"
+        },
+        "@forsakringskassan/semantic-release-common": {
+            "area": "release",
+            "helps": "gemensamma release-inställningar",
+            "box": "semantic-release-*"
+        },
+        "@forsakringskassan/semantic-release-cloneman-plugin": {
+            "area": "release",
+            "helps": "release-steg för Cloneman-mallar",
+            "box": "semantic-release-*"
+        }
+    }
+}

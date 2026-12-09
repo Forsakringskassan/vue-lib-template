@@ -1,0 +1,214 @@
+{
+    "generated": "2026-12-11",
+    "templates": [
+        {
+            "label": "vue-lib-template",
+            "host": "github",
+            "owner": "Forsakringskassan",
+            "repo": "vue-lib-template",
+            "name": "@forsakringskassan/vue-lib-template",
+            "version": "1.12.0",
+            "packages": 26
+        }
+    ],
+    "packages": {
+        "@forsakringskassan/apimock-express": {
+            "area": "develop",
+            "foundVia": "lockfile",
+            "templates": {
+                "vue-lib-template": "4.4.0"
+            }
+        },
+        "@forsakringskassan/commitlint-config": {
+            "area": "release",
+            "foundVia": "lockfile",
+            "templates": {
+                "vue-lib-template": "4.2.8"
+            }
+        },
+        "@forsakringskassan/cypress-axe": {
+            "area": "test",
+            "foundVia": "lockfile",
+            "templates": {
+                "vue-lib-template": "5.1.7"
+            }
+        },
+        "@forsakringskassan/cypress-config": {
+            "area": "test",
+            "foundVia": "lockfile",
+            "templates": {
+                "vue-lib-template": "1.11.2"
+            }
+        },
+        "@forsakringskassan/cypress-visual-regression": {
+            "area": "test",
+            "foundVia": "lockfile",
+            "templates": {
+                "vue-lib-template": "5.2.0"
+            }
+        },
+        "@forsakringskassan/docs-generator": {
+            "area": "document",
+            "foundVia": "lockfile",
+            "templates": {
+                "vue-lib-template": "3.30.0"
+            }
+        },
+        "@forsakringskassan/docs-live-example": {
+            "area": "document",
+            "foundVia": "lockfile",
+            "templates": {
+                "vue-lib-template": "3.0.4"
+            }
+        },
+        "@forsakringskassan/eslint-config": {
+            "area": "quality",
+            "foundVia": "lockfile",
+            "templates": {
+                "vue-lib-template": "15.14.9"
+            }
+        },
+        "@forsakringskassan/eslint-config-cli": {
+            "area": "quality",
+            "foundVia": "lockfile",
+            "templates": {
+                "vue-lib-template": "15.14.7"
+            }
+        },
+        "@forsakringskassan/eslint-config-cypress": {
+            "area": "quality",
+            "foundVia": "lockfile",
+            "templates": {
+                "vue-lib-template": "15.14.7"
+            }
+        },
+        "@forsakringskassan/eslint-config-jest": {
+            "area": "quality",
+            "foundVia": "lockfile",
+            "templates": {
+                "vue-lib-template": "15.14.2"
+            }
+        },
+        "@forsakringskassan/eslint-config-typescript": {
+            "area": "quality",
+            "foundVia": "lockfile",
+            "templates": {
+                "vue-lib-template": "15.14.0"
+            }
+        },
+        "@forsakringskassan/eslint-config-typescript-typeinfo": {
+            "area": "quality",
+            "foundVia": "lockfile",
+            "templates": {
+                "vue-lib-template": "15.14.0"
+            }
+        },
+        "@forsakringskassan/eslint-config-vitest": {
+            "area": "quality",
+            "foundVia": "lockfile",
+            "templates": {
+                "vue-lib-template": "15.14.1"
+            }
+        },
+        "@forsakringskassan/eslint-config-vue": {
+            "area": "quality",
+            "foundVia": "lockfile",
+            "templates": {
+                "vue-lib-template": "15.14.8"
+            }
+        },
+        "@forsakringskassan/get-application-slug": {
+            "area": "create",
+            "foundVia": "bundled",
+            "bundledIn": [
+                "@forsakringskassan/cypress-config",
+                "cloneman"
+            ],
+            "templates": {
+                "vue-lib-template": "1.2.1"
+            }
+        },
+        "@forsakringskassan/prettier-config": {
+            "area": "quality",
+            "foundVia": "lockfile",
+            "templates": {
+                "vue-lib-template": "3.7.17"
+            }
+        },
+        "@forsakringskassan/sass-module-importer": {
+            "area": "document",
+            "foundVia": "bundled",
+            "bundledIn": [
+                "@forsakringskassan/docs-generator"
+            ],
+            "templates": {
+                "vue-lib-template": "3.0.0"
+            }
+        },
+        "@forsakringskassan/semantic-release-cloneman-config": {
+            "area": "release",
+            "foundVia": "release setup",
+            "templates": {
+                "vue-lib-template": "3.12.13"
+            }
+        },
+        "@forsakringskassan/semantic-release-cloneman-plugin": {
+            "area": "release",
+            "foundVia": "manual",
+            "templates": {
+                "vue-lib-template": "3.12.3"
+            }
+        },
+        "@forsakringskassan/semantic-release-common": {
+            "area": "release",
+            "foundVia": "manual",
+            "templates": {
+                "vue-lib-template": "3.12.0"
+            }
+        },
+        "@forsakringskassan/stylelint-config": {
+            "area": "quality",
+            "foundVia": "lockfile",
+            "templates": {
+                "vue-lib-template": "3.6.1"
+            }
+        },
+        "@forsakringskassan/vite-lib-config": {
+            "area": "develop",
+            "foundVia": "lockfile",
+            "templates": {
+                "vue-lib-template": "7.0.2"
+            }
+        },
+        "@forsakringskassan/vitest-config": {
+            "area": "test",
+            "foundVia": "bundled",
+            "bundledIn": [
+                "@forsakringskassan/vitest-config-jsdom"
+            ],
+            "templates": {
+                "vue-lib-template": "5.2.0"
+            }
+        },
+        "@forsakringskassan/vitest-config-jsdom": {
+            "area": "test",
+            "foundVia": "lockfile",
+            "templates": {
+                "vue-lib-template": "5.2.0"
+            }
+        },
+        "cloneman": {
+            "area": "create",
+            "foundVia": "lockfile",
+            "templates": {
+                "vue-lib-template": "1.32.1"
+            }
+        }
+    },
+    "unclassified": [],
+    "stale": [],
+    "ignored": [
+        "@fkui/"
+    ],
+    "unresolved": []
+}

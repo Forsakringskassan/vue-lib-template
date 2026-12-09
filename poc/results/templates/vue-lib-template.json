@@ -1,0 +1,121 @@
+{
+    "label": "vue-lib-template",
+    "name": "@forsakringskassan/vue-lib-template",
+    "version": "1.12.0",
+    "packages": {
+        "@forsakringskassan/apimock-express": {
+            "via": "lockfile",
+            "version": "4.4.0"
+        },
+        "@forsakringskassan/commitlint-config": {
+            "via": "lockfile",
+            "version": "4.2.8"
+        },
+        "@forsakringskassan/cypress-axe": {
+            "via": "lockfile",
+            "version": "5.1.7"
+        },
+        "@forsakringskassan/cypress-config": {
+            "via": "lockfile",
+            "version": "1.11.2"
+        },
+        "@forsakringskassan/cypress-visual-regression": {
+            "via": "lockfile",
+            "version": "5.2.0"
+        },
+        "@forsakringskassan/docs-generator": {
+            "via": "lockfile",
+            "version": "3.30.0"
+        },
+        "@forsakringskassan/docs-live-example": {
+            "via": "lockfile",
+            "version": "3.0.4"
+        },
+        "@forsakringskassan/eslint-config": {
+            "via": "lockfile",
+            "version": "15.14.9"
+        },
+        "@forsakringskassan/eslint-config-cli": {
+            "via": "lockfile",
+            "version": "15.14.7"
+        },
+        "@forsakringskassan/eslint-config-cypress": {
+            "via": "lockfile",
+            "version": "15.14.7"
+        },
+        "@forsakringskassan/eslint-config-jest": {
+            "via": "lockfile",
+            "version": "15.14.2"
+        },
+        "@forsakringskassan/eslint-config-typescript": {
+            "via": "lockfile",
+            "version": "15.14.0"
+        },
+        "@forsakringskassan/eslint-config-typescript-typeinfo": {
+            "via": "lockfile",
+            "version": "15.14.0"
+        },
+        "@forsakringskassan/eslint-config-vitest": {
+            "via": "lockfile",
+            "version": "15.14.1"
+        },
+        "@forsakringskassan/eslint-config-vue": {
+            "via": "lockfile",
+            "version": "15.14.8"
+        },
+        "@forsakringskassan/get-application-slug": {
+            "via": "bundled",
+            "version": "1.2.1",
+            "bundledIn": [
+                "@forsakringskassan/cypress-config",
+                "cloneman"
+            ]
+        },
+        "@forsakringskassan/prettier-config": {
+            "via": "lockfile",
+            "version": "3.7.17"
+        },
+        "@forsakringskassan/sass-module-importer": {
+            "via": "bundled",
+            "version": "3.0.0",
+            "bundledIn": [
+                "@forsakringskassan/docs-generator"
+            ]
+        },
+        "@forsakringskassan/semantic-release-cloneman-config": {
+            "via": "release setup",
+            "version": "3.12.13"
+        },
+        "@forsakringskassan/semantic-release-cloneman-plugin": {
+            "via": "manual",
+            "version": "3.12.3"
+        },
+        "@forsakringskassan/semantic-release-common": {
+            "via": "manual",
+            "version": "3.12.0"
+        },
+        "@forsakringskassan/stylelint-config": {
+            "via": "lockfile",
+            "version": "3.6.1"
+        },
+        "@forsakringskassan/vite-lib-config": {
+            "via": "lockfile",
+            "version": "7.0.2"
+        },
+        "@forsakringskassan/vitest-config": {
+            "via": "bundled",
+            "version": "5.2.0",
+            "bundledIn": [
+                "@forsakringskassan/vitest-config-jsdom"
+            ]
+        },
+        "@forsakringskassan/vitest-config-jsdom": {
+            "via": "lockfile",
+            "version": "5.2.0"
+        },
+        "cloneman": {
+            "via": "lockfile",
+            "version": "1.32.1"
+        }
+    }
+}

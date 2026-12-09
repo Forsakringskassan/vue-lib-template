@@ -1,0 +1,7 @@
+{
+    "explorer.fileNesting.enabled": true,
+    "explorer.fileNesting.patterns": {
+        "config.json": "config.schema.json",
+        "OVERVIEW.md": "OVERVIEW.json"
+    }
+}

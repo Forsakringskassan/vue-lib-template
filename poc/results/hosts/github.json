@@ -1,0 +1,21 @@
+[
+    "@fkui-community/theme-int",
+    "@forsakringskassan/apimock-express",
+    "@forsakringskassan/commitlint-config",
+    "@forsakringskassan/cypress-axe",
+    "@forsakringskassan/cypress-config",
+    "@forsakringskassan/cypress-visual-regression",
+    "@forsakringskassan/devindex-menu",
+    "@forsakringskassan/docs-generator",
+    "@forsakringskassan/docs-live-example",
+    "@forsakringskassan/get-application-slug",
+    "@forsakringskassan/rimfrost-arende-vue",
+    "@forsakringskassan/sass-module-importer",
+    "@forsakringskassan/stylelint-config",
+    "@forsakringskassan/vite-lib-config",
+    "@forsakringskassan/vue-config",
+    "@forsakringskassan/vue-lib-template",
+    "cloneman",
+    "jitsi-outlook-addin",
+    "pnr-scanner"
+]
