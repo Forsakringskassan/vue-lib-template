@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.12.1](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.12.0...v1.12.1) (2026-12-11)
+
+### Bug Fixes
+
+* **deps:** update dependency html-validate to v11.27.0 ([b5e5d0d](https://github.com/Forsakringskassan/vue-lib-template/commit/b5e5d0d232bce2f53f6b1429fc05088ee86de8ce))
+
 ## [1.12.0](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.11.55...v1.12.0) (2026-12-11)
 
 ### Features
