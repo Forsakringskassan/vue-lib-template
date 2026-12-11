@@ -19,14 +19,17 @@ export function parseResolved(resolved) {
     return match ? { registry: match[1], name: decodeURIComponent(match[2]) } : undefined;
 }
 
+/** A few of names, for error messages */
+const some = (names) => names.slice(0, 5).join(", ") + (names.length > 5 ? ` and ${names.length - 5} more` : "");
+
 /* Published builds are read in memory, so their size is capped */
 const maxTarball = 50 * 2 ** 20;
 const maxUnpacked = 200 * 2 ** 20;
 
 /**
- * Package lookups for one template. A package in its lockfile is looked up in the registry it was installed from,
- * any other package in the registry most of the lockfile came from. There is no fallback to other registries,
- * so a template on a private registry is only looked up there and public npm is never asked about its packages.
+ * Package lookups for one template. Every installed package in its lockfile must have a "resolved" URL,
+ * all on one registry, and every package is looked up there; builds are downloaded only from that registry's host.
+ * There is no fallback, so a template on a private registry never makes public npm see its package names.
  */
 export function createRegistry() {
     const added = new Set();
@@ -50,26 +53,47 @@ export function createRegistry() {
         return parsed.get(url);
     }
 
-    function forLockfile(lock) {
-        const registryOf = new Map(); // package name -> registry it was installed from
-        const counts = new Map();
+    /** label names the template in the error when its lockfile does not say where packages come from */
+    function forLockfile(lock, label) {
+        /* Every installed package must say where it came from. The root, workspace folders, links and
+           dependencies bundled inside another package never have "resolved", so they are skipped */
+        const unresolved = Object.entries(lock.packages ?? {})
+            .filter(([key, entry]) => key.includes("node_modules/") && !entry.link && !entry.inBundle && !entry.resolved)
+            .map(([key]) => key.split("node_modules/").pop());
+        if (unresolved.length > 0) {
+            throw new Problem(
+                `${label}: ${unresolved.length} packages in the lockfile have no "resolved" URL (${some(unresolved)}), ` +
+                    "so the registry they come from is unknown. Nothing was looked up. " +
+                    "Generate the lockfile with a recent npm, which writes them.",
+            );
+        }
+
+        /* ...and all from one registry, which every lookup then goes to: no guessing, no second registry */
+        const byRegistry = new Map(); // registry -> package names installed from it
         for (const entry of Object.values(lock.packages ?? {})) {
             const found = parseResolved(entry.resolved);
-            if (!found) continue;
-            addRegistry(found.registry);
-            counts.set(found.registry, (counts.get(found.registry) ?? 0) + 1);
-            if (!registryOf.has(found.name)) registryOf.set(found.name, found.registry);
+            if (!found) continue; // git or file dependencies, not from a registry
+            byRegistry.set(found.registry, [...(byRegistry.get(found.registry) ?? []), found.name]);
         }
-        const main = [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? npmjs;
+        if (byRegistry.size === 0) throw new Problem(`${label}: no package in the lockfile comes from an npm registry. Nothing was looked up.`);
+        if (byRegistry.size > 1) {
+            const list = [...byRegistry].map(([registry, names]) => `${registry} (${names.length}: ${some(names)})`).join("; ");
+            throw new Problem(`${label}: the lockfile installs from more than one registry: ${list}. Nothing was looked up.`);
+        }
+        const [main] = byRegistry.keys();
         addRegistry(main);
 
-        /** All published data about a package, or null when its registry does not have it */
-        const packument = (name) => fetchPackument(registryOf.get(name) ?? main, name);
+        /** All published data about a package, or null when the registry does not have it */
+        const packument = (name) => fetchPackument(main, name);
 
         /** The JavaScript and source maps of a published build, read in memory: nothing is written to disk or executed */
         async function builtCode(name, version) {
             const data = await packument(name);
             const { tarball } = (data.versions[version] ?? data.versions[data["dist-tags"].latest]).dist;
+            /* Builds are only downloaded from the registry itself, never from where it might point */
+            if (new URL(tarball).origin !== new URL(main).origin) {
+                throw new Problem(`${name}: ${main} points its build to ${tarball}, on another host. Nothing was downloaded.`);
+            }
             let unpacked;
             try {
                 unpacked = gunzipSync(await request(tarball, { maxBytes: maxTarball }), { maxOutputLength: maxUnpacked });

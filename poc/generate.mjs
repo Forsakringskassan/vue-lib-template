@@ -100,7 +100,7 @@ const templateNames = new Set();
 for (const template of templates) {
     if (selected.includes(template)) {
         Object.assign(template, await readTemplate(template));
-        template.lookups = registry.forLockfile(template.lock);
+        template.lookups = registry.forLockfile(template.lock, template.label);
     }
     else template.name = store.read("templates", template.label)?.name;
     if (template.name) templateNames.add(template.name);

@@ -65,9 +65,10 @@ Variables already set in the environment win over `.env`. The script only reads,
   The script only reads public repos; the token only raises the API limit from 60 to 5000 requests an hour.
   Such a token can do nothing else if it leaks.
 - **Other hosts**: an access token that can only read repositories, for the template repos.
-- **npm registries**: packages are looked up in the registry the template's lockfile installed them from (its `resolved` URLs).
-  A package not in the lockfile is looked up in the registry most of the lockfile came from. There is no fallback,
-  so packages installed from a private registry are never looked up on registry.npmjs.org.
+- **npm registries**: each template's packages are looked up in the registry its lockfile installed them from (its `resolved` URLs).
+  Before any lookup, the run stops if an installed package has no `resolved` URL, or if the lockfile installs from
+  more than one registry. Builds are only downloaded from that registry's host.
+  So there is no fallback, and packages installed from a private registry are never looked up on registry.npmjs.org.
   A private registry reads its token from `TOOLCHAIN_OVERVIEW_NPM_TOKEN_` followed by its host name in capitals,
   e.g. `TOOLCHAIN_OVERVIEW_NPM_TOKEN_NEXUS_EXAMPLE_SE` for `https://nexus.example.se/repository/npm-group`; the error message names it when one is missing.
   It is sent as `Bearer`; write the value as `Basic …` to send that instead. Use a read-only account where the registry allows it.
