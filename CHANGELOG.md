@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.12.4](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.12.3...v1.12.4) (2026-12-12)
+
+### Bug Fixes
+
+* **deps:** update dependency npm-pkg-lint to v5.6.4 ([b8cca89](https://github.com/Forsakringskassan/vue-lib-template/commit/b8cca89939d62307874b8cfbb5f113efff0af2ea))
+
 ## [1.12.3](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.12.2...v1.12.3) (2026-12-12)
 
 ### Bug Fixes
