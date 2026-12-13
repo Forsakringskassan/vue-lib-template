@@ -129,7 +129,7 @@
     "@forsakringskassan/vite-lib-config": "7.0.3",
     "@forsakringskassan/vitest-config-jsdom": "5.2.0",
     "@html-validate/release-scripts": "7.8.0",
-    "@types/node": "24.19.4",
+    "@types/node": "24.19.5",
     "@typescript/native": "npm:typescript@7.0.2",
     "@vue/server-renderer": "3.5.47",
     "@vue/test-utils": "2.6.0",
