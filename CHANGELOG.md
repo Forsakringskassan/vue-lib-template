@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.12.10](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.12.9...v1.12.10) (2026-12-14)
+
+### Bug Fixes
+
+* **deps:** update dependency @types/node to v24.19.5 ([1f415fb](https://github.com/Forsakringskassan/vue-lib-template/commit/1f415fb69fbeaaeed3b535365fba68ab25cd8b33))
+
 ## [1.12.9](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.12.8...v1.12.9) (2026-12-13)
 
 ### Bug Fixes
