@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.12.13](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.12.12...v1.12.13) (2026-12-15)
+
+### Bug Fixes
+
+* **deps:** update dependency @babel/core to v7.29.19 ([79b0bc7](https://github.com/Forsakringskassan/vue-lib-template/commit/79b0bc7a107fc8ececc8d35275117ee10fd9252a))
+
 ## [1.12.12](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.12.11...v1.12.12) (2026-12-14)
 
 ### Bug Fixes
