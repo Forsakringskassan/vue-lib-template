@@ -1,5 +1,5 @@
 {
-    "generated": "2026-12-11",
+    "generated": "2026-12-16",
     "templates": [
         {
             "label": "vue-lib-template",
@@ -7,7 +7,7 @@
             "owner": "Forsakringskassan",
             "repo": "vue-lib-template",
             "name": "@forsakringskassan/vue-lib-template",
-            "version": "1.12.0",
+            "version": "1.12.15",
             "packages": 26
         }
     ],
@@ -51,21 +51,21 @@
             "area": "document",
             "foundVia": "lockfile",
             "templates": {
-                "vue-lib-template": "3.30.0"
+                "vue-lib-template": "3.32.1"
             }
         },
         "@forsakringskassan/docs-live-example": {
             "area": "document",
             "foundVia": "lockfile",
             "templates": {
-                "vue-lib-template": "3.0.4"
+                "vue-lib-template": "3.0.5"
             }
         },
         "@forsakringskassan/eslint-config": {
             "area": "quality",
             "foundVia": "lockfile",
             "templates": {
-                "vue-lib-template": "15.14.9"
+                "vue-lib-template": "15.14.13"
             }
         },
         "@forsakringskassan/eslint-config-cli": {
@@ -79,14 +79,14 @@
             "area": "quality",
             "foundVia": "lockfile",
             "templates": {
-                "vue-lib-template": "15.14.7"
+                "vue-lib-template": "15.14.10"
             }
         },
         "@forsakringskassan/eslint-config-jest": {
             "area": "quality",
             "foundVia": "lockfile",
             "templates": {
-                "vue-lib-template": "15.14.2"
+                "vue-lib-template": "15.14.11"
             }
         },
         "@forsakringskassan/eslint-config-typescript": {
@@ -107,14 +107,14 @@
             "area": "quality",
             "foundVia": "lockfile",
             "templates": {
-                "vue-lib-template": "15.14.1"
+                "vue-lib-template": "15.14.12"
             }
         },
         "@forsakringskassan/eslint-config-vue": {
             "area": "quality",
             "foundVia": "lockfile",
             "templates": {
-                "vue-lib-template": "15.14.8"
+                "vue-lib-template": "15.14.12"
             }
         },
         "@forsakringskassan/get-application-slug": {
@@ -177,7 +177,7 @@
             "area": "develop",
             "foundVia": "lockfile",
             "templates": {
-                "vue-lib-template": "7.0.2"
+                "vue-lib-template": "7.0.3"
             }
         },
         "@forsakringskassan/vitest-config": {

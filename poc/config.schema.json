@@ -153,14 +153,9 @@
             "then": { "required": ["url"], "not": { "required": ["owners"] } }
         },
         "template": {
-            "description": "The template's repository URL, as in the browser or for cloning, on a host in \"hosts\". Use an object for more settings.",
-            "examples": ["https://github.com/example-org/app-template", "https://git.example.se/frontend/app-template"],
-            "oneOf": [{ "type": "string" }, { "$ref": "#/definitions/templateSettings" }]
-        },
-        "templateSettings": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["url"],
+            "required": ["url", "registry"],
             "properties": {
                 "url": {
                     "description": "The template's repository URL, as in the browser or for cloning, on a host in \"hosts\".",
@@ -179,6 +174,13 @@
                 "lockfile": {
                     "description": "The lockfile's path in the repo, when it is not package-lock.json next to package.json. Only npm lockfiles are read.",
                     "type": "string"
+                },
+                "registry": {
+                    "description": "The npm registry the template's packages are looked up in, including any path, such as https://registry.npmjs.org.",
+                    "type": "string",
+                    "format": "uri",
+                    "pattern": "^https://",
+                    "examples": ["https://npm.example.se/repository/npm"]
                 },
                 "addPackages": {
                     "description": "For this template: packages it brings that the search cannot find, added by hand. They must be in the template's registry, and are followed like found packages: their repos are scanned and their builds read.",

@@ -55,7 +55,7 @@ The simplest is a file `.env` next to `generate.mjs`, which git ignores:
 ```bash
 TOOLCHAIN_OVERVIEW_GITHUB_TOKEN=github_pat_…
 TOOLCHAIN_OVERVIEW_OTHER_TOKEN=…
-TOOLCHAIN_OVERVIEW_NPM_TOKEN_NEXUS_EXAMPLE_SE=…
+TOOLCHAIN_OVERVIEW_NPM_TOKEN_NPM_EXAMPLE_SE=…
 ```
 
 Variables already set in the environment win over `.env`. The script only reads, so give each token as little as possible:
@@ -65,12 +65,11 @@ Variables already set in the environment win over `.env`. The script only reads,
   The script only reads public repos; the token only raises the API limit from 60 to 5000 requests an hour.
   Such a token can do nothing else if it leaks.
 - **Other hosts**: an access token that can only read repositories, for the template repos.
-- **npm registries**: each template's packages are looked up in the registry its lockfile installed them from (its `resolved` URLs).
-  Before any lookup, the run stops if an installed package has no `resolved` URL, or if the lockfile installs from
-  more than one registry. Builds are only downloaded from that registry's host.
-  So there is no fallback, and packages installed from a private registry are never looked up on registry.npmjs.org.
+- **npm registries**: each template's packages are looked up in the registry set as `registry` on the template in `config.json`,
+  and builds are only downloaded from that registry's host. There is no fallback, and the lockfile's `resolved` URLs are not used.
+  `registry` is required for every template and has no default, so a forgotten setting never sends package names to public npm.
   A private registry reads its token from `TOOLCHAIN_OVERVIEW_NPM_TOKEN_` followed by its host name in capitals,
-  e.g. `TOOLCHAIN_OVERVIEW_NPM_TOKEN_NEXUS_EXAMPLE_SE` for `https://nexus.example.se/repository/npm-group`; the error message names it when one is missing.
+  e.g. `TOOLCHAIN_OVERVIEW_NPM_TOKEN_NPM_EXAMPLE_SE` for `https://npm.example.se/repository/npm`; the error message names it when one is missing.
   It is sent as `Bearer`; write the value as `Basic …` to send that instead. Use a read-only account where the registry allows it.
   `~/.npmrc` is never read, so your own npm login is not used.
 
@@ -97,7 +96,7 @@ Keep `results/` in the repository, or a later partial run cannot reuse it.
 
 `generate.mjs` runs the steps; the parts are in `lib/`:
 `http.mjs` (requests, tokens, error messages), `hosts.mjs` (GitHub and the other host types),
-`registry.mjs` (npm registries, found from lockfiles), `analyse.mjs` (what one template brings),
+`registry.mjs` (npm registries), `analyse.mjs` (what one template brings),
 `results.mjs` (saved results and merging) and `report.mjs` (OVERVIEW.md and OVERVIEW.json).
 
 [`config.schema.json`](./config.schema.json) describes `config.json`, so editors such as VS Code
@@ -112,13 +111,15 @@ complete keys, explain them on hover and mark mistakes. Keep it in step when add
   The repos of another host are not listed:
   there, tracked package names come from `scopes` and `addPackages` only, and `owners` is not allowed.
   `aliases` lists more host names, such as an SSH host that differs from the web host.
-- `templates`: where the search starts, as repository URLs, e.g. `"https://github.com/example-org/app-template"`.
+- `templates`: where the search starts, each with the `url` of its repository and its `registry`,
+  e.g. `{ "url": "https://github.com/example-org/app-template", "registry": "https://registry.npmjs.org" }`.
   The URL must be on one of the `hosts`, which gives its type and token. Browser and clone URLs both work.
   Besides the lockfile, the template's CI files are read (workflow files and other usual CI files),
   and every package name in one of the `scopes` found there counts, such as a release preset. Their dependencies are not followed.
-  For more settings, write `{ "url": "…" }` and add `label`, or `path` or `lockfile` when the template is not at the root of its repo.
+  Add `label` for another name, or `path` or `lockfile` when the template is not at the root of its repo.
+  `registry` is the npm registry the template's packages are looked up in, as an https URL including any path (see Tokens).
   `addPackages` adds packages to that template that the search cannot find, e.g. a release preset's dependencies, an unscoped package
-  or an unscoped package bundled from a sibling folder: `{ "url": "…", "addPackages": ["@example/release-common"] }`.
+  or an unscoped package bundled from a sibling folder: `"addPackages": ["@example/release-common"]`.
   They must be in the template's registry, and their builds are searched for bundled packages like any other.
   A name in `addPackages` that is found anyway is logged, so the list can be kept short.
 - `ignorePackages`: for all templates, packages to ignore completely, even when found or in `addPackages`:
@@ -152,8 +153,15 @@ A package that is no longer found, but still belongs, can be added to the templa
     "other": { "type": "…", "url": "https://git.example.se" }
 },
 "templates": [
-    "https://github.com/example-org/app-template",
-    { "url": "https://git.example.se/frontend/app-template", "path": "packages/template/" }
+    {
+        "url": "https://github.com/example-org/app-template",
+        "registry": "https://registry.npmjs.org"
+    },
+    {
+        "url": "https://git.example.se/frontend/app-template",
+        "path": "packages/template/",
+        "registry": "https://npm.example.se/repository/npm"
+    }
 ]
 ```
 

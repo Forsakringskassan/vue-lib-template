@@ -2,7 +2,7 @@
 
 # Generell verktygskedja
 
-Genererad 2026-12-11 från `vue-lib-template` 1.12.0.
+Genererad 2026-12-16 från `vue-lib-template` 1.12.15.
 
 **Ett projekt får 26 paket från verktygskedjan**, varav 3 är inbyggda i andra paket.
 

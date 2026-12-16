@@ -17,7 +17,7 @@ import { analyse, readTemplate } from "./lib/analyse.mjs";
 import { createHosts, ownedNames, parseUrl } from "./lib/hosts.mjs";
 import { Problem, stats } from "./lib/http.mjs";
 import { elapsed, log } from "./lib/progress.mjs";
-import { createRegistry } from "./lib/registry.mjs";
+import { createRegistry, registryOf } from "./lib/registry.mjs";
 import { report } from "./lib/report.mjs";
 import { createStore, mergeResults, writeIfChanged } from "./lib/results.mjs";
 
@@ -40,14 +40,14 @@ const store = createStore(root);
 const hosts = createHosts(config);
 const registry = createRegistry();
 
-/* A template is a repository URL, or { url, ... } with more settings */
+/* A template is { url, registry, ... }. A plain URL string is read too, to get the error about its missing registry */
 const templates = config.templates.map((entry) => {
     const spec = typeof entry === "string" ? { url: entry } : entry;
     const found = parseUrl(hosts, spec.url);
     if (!found) throw new Problem(`Template ${spec.url}: not a repository URL on a host in config.json`);
     const { host, owner, repo } = found;
     if (!host.owners.has(owner.toLowerCase())) host.owners.set(owner.toLowerCase(), owner);
-    return { ...spec, host, owner, repo, label: spec.label ?? repo };
+    return { ...spec, host, owner, repo, label: spec.label ?? repo, registry: registryOf(spec) };
 });
 
 /* Which templates to run: all, or those named with --only (labels or host ids); none with --render-only */
@@ -100,7 +100,7 @@ const templateNames = new Set();
 for (const template of templates) {
     if (selected.includes(template)) {
         Object.assign(template, await readTemplate(template));
-        template.lookups = registry.forLockfile(template.lock, template.label);
+        template.lookups = registry.lookups(template.registry);
     }
     else template.name = store.read("templates", template.label)?.name;
     if (template.name) templateNames.add(template.name);

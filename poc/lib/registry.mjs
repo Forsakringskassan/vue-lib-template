@@ -1,34 +1,45 @@
 /**
  * npm registries: package data and published builds.
- * Registries come from the "resolved" URLs in each template's lockfile. Tokens come only from the environment
+ * Each template's registry comes from "registry" in config.json, never from its lockfile. Tokens come only from the environment
  * or .env, one variable per registry host; .npmrc is never read, so a personal npm login is never used.
  */
 import { gunzipSync } from "node:zlib";
 import { variablePrefix } from "./hosts.mjs";
-import { Problem, addCredential, addHeader, json, request } from "./http.mjs";
+import { Problem, addCredential, addHeader, json, request, trim } from "./http.mjs";
 
 const npmjs = "https://registry.npmjs.org";
 
-/** The environment variable for a registry's token: https://nexus.example.se/... -> TOOLCHAIN_OVERVIEW_NPM_TOKEN_NEXUS_EXAMPLE_SE */
+/** The environment variable for a registry's token: https://npm.example.se/... -> TOOLCHAIN_OVERVIEW_NPM_TOKEN_NPM_EXAMPLE_SE */
 export const registryTokenVariable = (registry) =>
     `${variablePrefix}NPM_TOKEN_${new URL(registry).hostname.toUpperCase().replaceAll(/[^A-Z0-9]/g, "_")}`;
 
-/** The registry and package name of a lockfile's "resolved" tarball URL, such as https://host/path/@scope/name/-/name-1.0.0.tgz */
-export function parseResolved(resolved) {
-    const match = /^(https?:\/\/.+?)\/((?:@[^/]+(?:\/|%2f))?[^/@][^/]*)\/-\/[^/]+$/i.exec(resolved ?? "");
-    return match ? { registry: match[1], name: decodeURIComponent(match[2]) } : undefined;
+/**
+ * The registry to look a template's packages up in: "registry" in config.json.
+ * Required for every template, without a default, so where package names are sent is always a written choice.
+ */
+export function registryOf(template) {
+    const where = `Template ${template.url}`;
+    if (template.registry === undefined) {
+        throw new Problem(
+            `${where}: set "registry" to the npm registry its packages are looked up in, ` +
+                'e.g. { "url": "…", "registry": "https://npm.example.se/repository/npm" }.',
+        );
+    }
+    const url = URL.canParse(template.registry) ? new URL(template.registry) : undefined;
+    if (url?.protocol !== "https:" || url.username || url.password || url.search || url.hash) {
+        // the value is not repeated, as it may contain a password
+        throw new Problem(`${where}: "registry" must be an https URL without credentials, query or #.`);
+    }
+    return trim(url.href);
 }
-
-/** A few of names, for error messages */
-const some = (names) => names.slice(0, 5).join(", ") + (names.length > 5 ? ` and ${names.length - 5} more` : "");
 
 /* Published builds are read in memory, so their size is capped */
 const maxTarball = 50 * 2 ** 20;
 const maxUnpacked = 200 * 2 ** 20;
 
 /**
- * Package lookups for one template. Every installed package in its lockfile must have a "resolved" URL,
- * all on one registry, and every package is looked up there; builds are downloaded only from that registry's host.
+ * Package lookups in the templates' registries. Every package of a template is looked up in its registry,
+ * and builds are downloaded only from that registry's host.
  * There is no fallback, so a template on a private registry never makes public npm see its package names.
  */
 export function createRegistry() {
@@ -39,10 +50,6 @@ export function createRegistry() {
         const label = `registry ${registry}`;
         /* Everything read on public npm is public, so no token is ever sent there */
         if (registry === npmjs) return addHeader(`${registry}/`, undefined, label, "No token is sent to public npm.");
-        /* Tokens only travel encrypted: a registry on plain http gets none */
-        if (!registry.startsWith("https://")) {
-            return addHeader(`${registry}/`, undefined, label, `${registry} is not https, so no token is sent to it.`);
-        }
         addCredential([`${registry}/`], { token: registryTokenVariable(registry) }, "Bearer", label);
     }
 
@@ -53,34 +60,8 @@ export function createRegistry() {
         return parsed.get(url);
     }
 
-    /** label names the template in the error when its lockfile does not say where packages come from */
-    function forLockfile(lock, label) {
-        /* Every installed package must say where it came from. The root, workspace folders, links and
-           dependencies bundled inside another package never have "resolved", so they are skipped */
-        const unresolved = Object.entries(lock.packages ?? {})
-            .filter(([key, entry]) => key.includes("node_modules/") && !entry.link && !entry.inBundle && !entry.resolved)
-            .map(([key]) => key.split("node_modules/").pop());
-        if (unresolved.length > 0) {
-            throw new Problem(
-                `${label}: ${unresolved.length} packages in the lockfile have no "resolved" URL (${some(unresolved)}), ` +
-                    "so the registry they come from is unknown. Nothing was looked up. " +
-                    "Generate the lockfile with a recent npm, which writes them.",
-            );
-        }
-
-        /* ...and all from one registry, which every lookup then goes to: no guessing, no second registry */
-        const byRegistry = new Map(); // registry -> package names installed from it
-        for (const entry of Object.values(lock.packages ?? {})) {
-            const found = parseResolved(entry.resolved);
-            if (!found) continue; // git or file dependencies, not from a registry
-            byRegistry.set(found.registry, [...(byRegistry.get(found.registry) ?? []), found.name]);
-        }
-        if (byRegistry.size === 0) throw new Problem(`${label}: no package in the lockfile comes from an npm registry. Nothing was looked up.`);
-        if (byRegistry.size > 1) {
-            const list = [...byRegistry].map(([registry, names]) => `${registry} (${names.length}: ${some(names)})`).join("; ");
-            throw new Problem(`${label}: the lockfile installs from more than one registry: ${list}. Nothing was looked up.`);
-        }
-        const [main] = byRegistry.keys();
+    /** Lookups in one registry, as returned by registryOf */
+    function lookups(main) {
         addRegistry(main);
 
         /** All published data about a package, or null when the registry does not have it */
@@ -113,7 +94,7 @@ export function createRegistry() {
         return { registry: main, packument, builtCode };
     }
 
-    return { forLockfile };
+    return { lookups };
 }
 
 function* tarEntries(buffer) {

@@ -12,6 +12,7 @@
     "templates": [
         {
             "url": "https://github.com/Forsakringskassan/vue-lib-template",
+            "registry": "https://registry.npmjs.org",
             "addPackages": [
                 "@forsakringskassan/semantic-release-cloneman-plugin",
                 "@forsakringskassan/semantic-release-common"

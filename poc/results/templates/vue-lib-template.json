@@ -1,7 +1,7 @@
 {
     "label": "vue-lib-template",
     "name": "@forsakringskassan/vue-lib-template",
-    "version": "1.12.0",
+    "version": "1.12.15",
     "packages": {
         "@forsakringskassan/apimock-express": {
             "via": "lockfile",
@@ -25,15 +25,15 @@
         },
         "@forsakringskassan/docs-generator": {
             "via": "lockfile",
-            "version": "3.30.0"
+            "version": "3.32.1"
         },
         "@forsakringskassan/docs-live-example": {
             "via": "lockfile",
-            "version": "3.0.4"
+            "version": "3.0.5"
         },
         "@forsakringskassan/eslint-config": {
             "via": "lockfile",
-            "version": "15.14.9"
+            "version": "15.14.13"
         },
         "@forsakringskassan/eslint-config-cli": {
             "via": "lockfile",
@@ -41,11 +41,11 @@
         },
         "@forsakringskassan/eslint-config-cypress": {
             "via": "lockfile",
-            "version": "15.14.7"
+            "version": "15.14.10"
         },
         "@forsakringskassan/eslint-config-jest": {
             "via": "lockfile",
-            "version": "15.14.2"
+            "version": "15.14.11"
         },
         "@forsakringskassan/eslint-config-typescript": {
             "via": "lockfile",
@@ -57,11 +57,11 @@
         },
         "@forsakringskassan/eslint-config-vitest": {
             "via": "lockfile",
-            "version": "15.14.1"
+            "version": "15.14.12"
         },
         "@forsakringskassan/eslint-config-vue": {
             "via": "lockfile",
-            "version": "15.14.8"
+            "version": "15.14.12"
         },
         "@forsakringskassan/get-application-slug": {
             "via": "bundled",
@@ -100,7 +100,7 @@
         },
         "@forsakringskassan/vite-lib-config": {
             "via": "lockfile",
-            "version": "7.0.2"
+            "version": "7.0.3"
         },
         "@forsakringskassan/vitest-config": {
             "via": "bundled",
