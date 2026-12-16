@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.13.0](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.12.18...v1.13.0) (2026-12-16)
+
+### Features
+
+* **deps:** support [@fkui](https://github.com/fkui) packages ([d3d9958](https://github.com/Forsakringskassan/vue-lib-template/commit/d3d995889dc165b69ec19ad54ca7ceb687341358))
+
 ## [1.12.18](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.12.17...v1.12.18) (2026-12-16)
 
 ### Bug Fixes
