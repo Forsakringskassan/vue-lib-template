@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.12.15](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.12.14...v1.12.15) (2026-12-16)
+
+### Bug Fixes
+
+* **deps:** update dependency @forsakringskassan/docs-live-example to v3.0.5 ([fc344de](https://github.com/Forsakringskassan/vue-lib-template/commit/fc344deaa1ad30d6906f84c36812786419197844))
+
 ## [1.12.14](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.12.13...v1.12.14) (2026-12-15)
 
 ### Bug Fixes
