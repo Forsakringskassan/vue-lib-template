@@ -12,13 +12,9 @@
  * --- This notice must be kept ---
  */
 
-@use "@fkui/theme-default" as theme with (
-    $global: false
-);
+@use "@fkui/theme-default" as theme;
 
-@use "@fkui/font-default" as font with (
-    $global: false
-);
+@use "@fkui/font-default" as font;
 
 @include font.font-face;
 

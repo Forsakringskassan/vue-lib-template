@@ -2,7 +2,6 @@
 
 import { mount } from "@forsakringskassan/cypress-config/support";
 import { injectSpritesheet } from "@fkui/icon-lib-default/dist/f/injectSpritesheet";
-import "@fkui/theme-default";
 import "./main.scss";
 import "./common";
 
