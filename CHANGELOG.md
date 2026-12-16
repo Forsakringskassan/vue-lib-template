@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.12.17](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.12.16...v1.12.17) (2026-12-16)
+
+### Bug Fixes
+
+* **deps:** update dependency @forsakringskassan/cypress-config to v1.11.3 ([0e94257](https://github.com/Forsakringskassan/vue-lib-template/commit/0e94257ce13853b2ecebb4376f229df06818b9d5))
+
 ## [1.12.16](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.12.15...v1.12.16) (2026-12-16)
 
 ### Bug Fixes
