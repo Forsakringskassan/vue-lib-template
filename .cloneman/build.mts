@@ -177,5 +177,5 @@ export async function build({ buildTemplate }: BuildContext): Promise<void> {
         extends: ["local>npm-packages/renovate-config-fk:lib"],
         packageRules: undefined,
     });
-    await template.renovateIgnoreDependencies();
+    await template.updateRenovateConfig();
 }
