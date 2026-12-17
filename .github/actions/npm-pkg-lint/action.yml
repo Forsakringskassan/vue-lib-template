@@ -1,0 +1,17 @@
+name: npm-pkg-lint
+description: Lint the npm package contents
+
+runs:
+    using: composite
+    steps:
+        - name: Use Node.js 24.x
+          uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+          with:
+              node-version: 24.x
+        - name: Install Dependencies
+          shell: bash
+          run: npm ci
+        - name: npm-pkg-lint
+          uses: ext/npm-pkg-lint@438e843e59d03be6c01c7300f57e0861fe9c19b4 # v5.5.1
+          with:
+              allow-files: "dist/**/*.vue"
