@@ -1,11 +1,31 @@
 import { type BuildContext } from "cloneman";
 import pkg from "../package.json" with { type: "json" };
 
+/**
+ * Read the current version from `package.json` on disk.
+ *
+ * The statically imported `pkg` is cached by the module loader and during a
+ * release this hook runs twice in the same process (before and after
+ * semantic-release bumps the version), so `pkg.version` would be stale. The
+ * query string makes each import a new module, bypassing the cache.
+ *
+ * Can be replaced with the version from the build context once available:
+ * https://github.com/Forsakringskassan/cloneman/issues/243
+ */
+async function getCurrentVersion(): Promise<string> {
+    const url = `../package.json?t=${String(Date.now())}`;
+    const mod = (await import(url, { with: { type: "json" } })) as {
+        default: typeof pkg;
+    };
+    return mod.default.version;
+}
+
 export async function build({ buildTemplate }: BuildContext): Promise<void> {
     const template = await buildTemplate(pkg.name, {
         managedFiles: [
             ".agents/**",
             ".editorconfig",
+            ".github/workflows/build.yml",
             ".htmlvalidate.json",
             ".vscode/**",
             "api-extractor.lib.json",
@@ -62,7 +82,9 @@ export async function build({ buildTemplate }: BuildContext): Promise<void> {
         ignoredFiles: [
             /* files used only by template, not for user repository */
             ".agents/skills/code-review/**",
-            ".github/**",
+            ".github/actions/**", // referenced from the template repository
+            ".github/workflows/issues.yml",
+            ".github/workflows/release.yml",
             "AGENTS.md",
 
             ".npmrc", // does not work internally yet
@@ -170,6 +192,23 @@ export async function build({ buildTemplate }: BuildContext): Promise<void> {
     );
 
     await template.writeFile("CHANGELOG.md", "");
+
+    /* reference the actions in the template repository (pinned to this
+     * version) instead of local actions, so the consumer does not need copies
+     * of the actions checked in.
+     *
+     * The path is the stored path in the template output: unlike `updateJson`
+     * and `writeFile`, `replaceInFile` (as of cloneman 1.33.1) resolves paths
+     * relative to the output root and does not rename dot-folders. Use
+     * ".github/workflows/build.yml" once this is fixed:
+     * https://github.com/Forsakringskassan/cloneman/issues/242 */
+    const version = await getCurrentVersion();
+    await template.replaceInFile(
+        "files/_github/workflows/build.yml",
+        /uses: \.\/(\.github\/actions\/\S+)/g,
+        (_, action) =>
+            `uses: Forsakringskassan/vue-lib-template/${action}@v${version}`,
+    );
 
     /* rewrite the repository "renovate.json" config (we want different config
      * for the template repository and for the consumers using the template) */
