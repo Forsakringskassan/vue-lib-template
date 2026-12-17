@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.13.3](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.13.2...v1.13.3) (2026-12-17)
+
+### Bug Fixes
+
+* **deps:** update @forsakringskassan/vitest-config monorepo to v5.2.1 ([cb32cff](https://github.com/Forsakringskassan/vue-lib-template/commit/cb32cffe9448266343da8e4147cf30ff3bfb9fd0))
+
 ## [1.13.2](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.13.1...v1.13.2) (2026-12-17)
 
 ### Bug Fixes
