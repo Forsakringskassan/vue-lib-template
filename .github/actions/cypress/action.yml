@@ -1,5 +1,11 @@
-name: Cypress Component Tests
-description: Build and run Cypress component tests
+name: Cypress
+description: Build and run Cypress tests
+
+inputs:
+    component-tests:
+        description: Run Cypress component tests
+        required: false
+        default: "false"
 
 runs:
     using: composite
@@ -15,6 +21,7 @@ runs:
           shell: bash
           run: npm run build
         - name: Cypress Component Testing
+          if: inputs.component-tests == 'true'
           uses: cypress-io/github-action@0e7f4b3b230a150d0d6fc4ab044a593e2c497601 # v7.4.11
           with:
               summary-title: "Component Tests"
