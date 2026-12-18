@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.13.4](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.13.3...v1.13.4) (2026-12-18)
+
+### Bug Fixes
+
+* font family not set in docs examples ([704095a](https://github.com/Forsakringskassan/vue-lib-template/commit/704095af7322d4971505342d8b0697ef1b153e99)), closes [#131](https://github.com/Forsakringskassan/vue-lib-template/issues/131)
+
 ## [1.13.3](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.13.2...v1.13.3) (2026-12-17)
 
 ### Bug Fixes
