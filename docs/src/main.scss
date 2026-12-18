@@ -1,7 +1,7 @@
 @use "@forsakringskassan/docs-generator/style";
-@use "@fkui/design";
-@use "@fkui/design/lib/fonts.css";
+@use "@forsakringskassan/docs-generator/theme/fkui";
 @use "@forsakringskassan/docs-live-example";
+@use "@fkui/design";
 @use "../../src/theme" with (
     $asset-path: "./fonts"
 );
