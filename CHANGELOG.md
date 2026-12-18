@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.13.5](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.13.4...v1.13.5) (2026-12-18)
+
+### Bug Fixes
+
+* **deps:** update dependency cloneman to v1.33.2 ([62fe013](https://github.com/Forsakringskassan/vue-lib-template/commit/62fe013ed7b2f6447d08dc1fee52be1cd825a681))
+
 ## [1.13.4](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.13.3...v1.13.4) (2026-12-18)
 
 ### Bug Fixes
