@@ -112,7 +112,7 @@
     "@fkui/vue": "7.0.1",
     "@forsakringskassan/apimock-express": "4.4.0",
     "@forsakringskassan/commitlint-config": "4.2.8",
-    "@forsakringskassan/cypress-config": "1.11.3",
+    "@forsakringskassan/cypress-config": "1.12.0",
     "@forsakringskassan/cypress-visual-regression": "5.2.0",
     "@forsakringskassan/docs-generator": "3.32.1",
     "@forsakringskassan/docs-live-example": "3.0.5",
