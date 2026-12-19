@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.13.6](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.13.5...v1.13.6) (2026-12-19)
+
+### Bug Fixes
+
+* **deps:** update babel monorepo to v7.29.20 ([8a3f1ad](https://github.com/Forsakringskassan/vue-lib-template/commit/8a3f1ad5693b537c82127b467a1f29d4e29e6f24))
+
 ## [1.13.5](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.13.4...v1.13.5) (2026-12-18)
 
 ### Bug Fixes
