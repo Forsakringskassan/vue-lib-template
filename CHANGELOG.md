@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.13.13](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.13.12...v1.13.13) (2026-12-20)
+
+### Bug Fixes
+
+* **deps:** update dependency @html-validate/release-scripts to v7.9.0 ([aeea27f](https://github.com/Forsakringskassan/vue-lib-template/commit/aeea27fbee6c7d29b7cd8ee4d110dceec374e4d0))
+
 ## [1.13.12](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.13.11...v1.13.12) (2026-12-20)
 
 ### Bug Fixes
