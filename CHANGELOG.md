@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.13.18](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.13.17...v1.13.18) (2026-12-21)
+
+### Bug Fixes
+
+* **deps:** update dependency @typescript/native to v7.1.2 ([a868d2a](https://github.com/Forsakringskassan/vue-lib-template/commit/a868d2adbc52bfdb924cb189b9394d0769b7359b))
+
 ## [1.13.17](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.13.16...v1.13.17) (2026-12-21)
 
 ### Bug Fixes
