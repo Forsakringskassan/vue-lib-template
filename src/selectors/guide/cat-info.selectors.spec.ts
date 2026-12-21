@@ -92,7 +92,7 @@ it("should find all edit mode inputs", async () => {
 
     expect(
         wrapper.get<HTMLInputElement>(selectors.ageInput()).element.value,
-    ).toBe(cats[0].age.toString());
+    ).toBe(String(cats[0].age));
 
     expect(
         wrapper.get<HTMLInputElement>(selectors.breedInput()).element.value,

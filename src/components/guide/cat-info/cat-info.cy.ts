@@ -60,7 +60,7 @@ describe("FcCatInfo", () => {
             .should("have.value", testCat.name);
         cy.get(catInfoSelectors.ageInput())
             .should("be.visible")
-            .should("have.value", testCat.age.toString());
+            .should("have.value", String(testCat.age));
         cy.get(catInfoSelectors.breedInput())
             .should("be.visible")
             .should("have.value", testCat.breed);
