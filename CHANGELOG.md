@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.14.1](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.14.0...v1.14.1) (2026-12-21)
+
+### Bug Fixes
+
+* **deps:** update vue monorepo to v3.5.48 ([60efb26](https://github.com/Forsakringskassan/vue-lib-template/commit/60efb26673e217ea7998f2fdcd72390c7f5778a8))
+
 ## [1.14.0](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.13.18...v1.14.0) (2026-12-21)
 
 ### Features
