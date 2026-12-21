@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.14.0](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.13.18...v1.14.0) (2026-12-21)
+
+### Features
+
+* **deps:** update actions/add-to-project action to v2 ([ce5cb00](https://github.com/Forsakringskassan/vue-lib-template/commit/ce5cb00e26ef5266aa7f8589ff4e8b460bf34d66))
+
 ## [1.13.18](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.13.17...v1.13.18) (2026-12-21)
 
 ### Bug Fixes
