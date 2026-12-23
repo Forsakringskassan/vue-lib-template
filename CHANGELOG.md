@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.14.5](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.14.4...v1.14.5) (2026-12-23)
+
+### Bug Fixes
+
+* **deps:** update dependency core-js to v3.52.0 ([e6ce01c](https://github.com/Forsakringskassan/vue-lib-template/commit/e6ce01c36a211ff3702fce9765c582e8829f6b24))
+
 ## [1.14.4](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.14.3...v1.14.4) (2026-12-22)
 
 ### Bug Fixes
