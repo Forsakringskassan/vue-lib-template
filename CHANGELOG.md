@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.14.6](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.14.5...v1.14.6) (2026-12-23)
+
+### Bug Fixes
+
+* **deps:** update [@fkui](https://github.com/fkui) packages to v7.2.0 ([151d530](https://github.com/Forsakringskassan/vue-lib-template/commit/151d5303dec2a71c9de880ae32930a56f5cd2fca))
+
 ## [1.14.5](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.14.4...v1.14.5) (2026-12-23)
 
 ### Bug Fixes
