@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.14.10](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.14.9...v1.14.10) (2026-12-24)
+
+### Bug Fixes
+
+* **deps:** update dependency rimraf to v6.1.6 ([3ef6585](https://github.com/Forsakringskassan/vue-lib-template/commit/3ef6585bf970d8e49aa1824f057f6f74770412ba))
+
 ## [1.14.9](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.14.8...v1.14.9) (2026-12-24)
 
 ### Bug Fixes
