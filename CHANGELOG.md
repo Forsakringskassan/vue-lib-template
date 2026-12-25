@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.14.12](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.14.11...v1.14.12) (2026-12-25)
+
+### Bug Fixes
+
+* **deps:** update @forsakringskassan/prettier-config monorepo to v3.7.20 ([c4cf51c](https://github.com/Forsakringskassan/vue-lib-template/commit/c4cf51cb6daff689037db0234b2bb5870927a687))
+
 ## [1.14.11](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.14.10...v1.14.11) (2026-12-25)
 
 ### Bug Fixes
