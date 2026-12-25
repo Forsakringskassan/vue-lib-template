@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.14.13](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.14.12...v1.14.13) (2026-12-25)
+
+### Bug Fixes
+
+* **deps:** update dependency @forsakringskassan/docs-generator to v3.34.1 ([e9805be](https://github.com/Forsakringskassan/vue-lib-template/commit/e9805bea5ca884a5da159506abdf31ca76a4d5f9))
+
 ## [1.14.12](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.14.11...v1.14.12) (2026-12-25)
 
 ### Bug Fixes
