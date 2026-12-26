@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.14.20](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.14.19...v1.14.20) (2026-12-26)
+
+### Bug Fixes
+
+* **deps:** update @forsakringskassan/eslint-config monorepo ([3b18728](https://github.com/Forsakringskassan/vue-lib-template/commit/3b187287d609e72a6440841a98b3a42fbec3322b))
+
 ## [1.14.19](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.14.18...v1.14.19) (2026-12-26)
 
 ### Bug Fixes
