@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.14.17](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.14.16...v1.14.17) (2026-12-26)
+
+### Bug Fixes
+
+* **deps:** update dependency vue-tsc to v3.4.4 ([74fedff](https://github.com/Forsakringskassan/vue-lib-template/commit/74fedffc563c150924b84b60121b822643c977bf))
+
 ## [1.14.16](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.14.15...v1.14.16) (2026-12-26)
 
 ### Bug Fixes
