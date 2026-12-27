@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.14.21](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.14.20...v1.14.21) (2026-12-27)
+
+### Bug Fixes
+
+* **deps:** update dependency @forsakringskassan/vite-lib-config to v7.1.2 ([0f3eb67](https://github.com/Forsakringskassan/vue-lib-template/commit/0f3eb67b043e8156814620b3fbc84ff2bcfa829c))
+
 ## [1.14.20](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.14.19...v1.14.20) (2026-12-26)
 
 ### Bug Fixes
