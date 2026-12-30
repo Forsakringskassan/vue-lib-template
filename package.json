@@ -122,7 +122,7 @@
     "@forsakringskassan/eslint-config-jest": "15.15.7",
     "@forsakringskassan/eslint-config-typescript": "15.15.0",
     "@forsakringskassan/eslint-config-typescript-typeinfo": "15.15.0",
-    "@forsakringskassan/eslint-config-vitest": "15.15.0",
+    "@forsakringskassan/eslint-config-vitest": "15.15.10",
     "@forsakringskassan/eslint-config-vue": "15.15.9",
     "@forsakringskassan/prettier-config": "3.7.20",
     "@forsakringskassan/stylelint-config": "3.6.1",
