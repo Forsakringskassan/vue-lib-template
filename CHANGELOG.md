@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.14.32](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.14.31...v1.14.32) (2027-01-01)
+
+### Bug Fixes
+
+* **deps:** update cypress-io/github-action action to v7.4.12 ([c996297](https://github.com/Forsakringskassan/vue-lib-template/commit/c9962977bd9811bcd1fefe37269f559c299215ae))
+
 ## [1.14.31](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.14.30...v1.14.31) (2026-12-31)
 
 ### Bug Fixes
