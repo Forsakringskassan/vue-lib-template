@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.14.38](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.14.37...v1.14.38) (2027-01-02)
+
+### Bug Fixes
+
+* **deps:** update ext/npm-pkg-lint action to v5.6.17 ([d9273fd](https://github.com/Forsakringskassan/vue-lib-template/commit/d9273fda035699024ab23b7bef8b4644a2ade353))
+
 ## [1.14.37](https://github.com/Forsakringskassan/vue-lib-template/compare/v1.14.36...v1.14.37) (2027-01-02)
 
 ### Bug Fixes
